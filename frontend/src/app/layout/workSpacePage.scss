@@ -1,0 +1,91 @@
+.workspace-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.workspace-layout {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.explorer-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  overflow: auto;
+  border-right: 1px solid #333;
+}
+
+.workspace-main {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.workspace-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: auto;
+}
+
+.right-bar {
+  position: absolute;
+  top: 12rem;
+  right: 12px;
+  bottom: 12px;
+  z-index: 20;
+ height: min-content;
+  width: 180px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  background: #1e1e24;
+  border: 1px solid #383842;
+  border-radius: 10px;
+
+  transition: width 0.2s ease;
+}
+
+.right-bar.collapsed {
+  width: 46px;
+  align-items: center;
+}
+
+.right-bar button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  color: #aaa;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.right-bar button:hover,
+.right-bar button.active {
+  background: #343440;
+  color: white;
+}
+
+.right-bar.collapsed button {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.right-bar-title {
+  padding: 8px;
+  font-size: 12px;
+  color: #888;
+}

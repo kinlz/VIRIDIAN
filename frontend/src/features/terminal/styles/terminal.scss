@@ -1,0 +1,55 @@
+.terminal-panel {
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+  height: 280px;
+
+  background: #111318;
+  border-top: 1px solid #292d36;
+
+  color: #d4d4d4;
+
+  .terminal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    height: 38px;
+    min-height: 38px;
+
+    padding: 0 12px;
+
+    border-bottom: 1px solid #292d36;
+
+    .terminal-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .terminal-actions {
+      display: flex;
+      gap: 8px;
+    }
+  }
+
+  .terminal-tabs {
+    display: flex;
+    align-items: center;
+    height: 34px;
+    border-bottom: 1px solid #292d36;
+  }
+
+  .terminal-content {
+    flex: 1;
+    min-height: 0;
+    padding: 10px 12px;
+    overflow: hidden;
+  }
+}
+
+.terminal-view {
+  width: 100%;
+  height: 100%;
+}

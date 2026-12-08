@@ -1,0 +1,177 @@
+
+version: '3'
+
+vars:
+  APP_NAME: visual-ide
+  GREETING: Hello, Visual IDE!
+
+tasks:
+
+  # =========================
+  # Default
+  # =========================
+
+  default:
+    desc: Show available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  hello:
+    desc: Print greeting
+    cmds:
+      - echo "{{.GREETING}}"
+
+  # =========================
+  # Development
+  # =========================
+
+  dev:
+    desc: Start Wails development server
+    cmds:
+      - wails dev
+
+  dev:frontend:
+    desc: Start frontend development server
+    dir: frontend
+    cmds:
+      - npm run dev
+
+  dev:backend:
+    desc: Run Go backend
+    cmds:
+      - go run .
+
+  # =========================
+  # Build
+  # =========================
+
+  build:
+    desc: Build production application
+    cmds:
+      - wails build
+
+  build:clean:
+    desc: Clean and rebuild application
+    cmds:
+      - wails build -clean
+
+  build:frontend:
+    desc: Build frontend
+    dir: frontend
+    cmds:
+      - npm run build
+
+  build:backend:
+    desc: Compile Go backend
+    cmds:
+      - go build ./...
+
+  # =========================
+  # Testing
+  # =========================
+
+  test:
+    desc: Run all tests
+    cmds:
+      - task: test:frontend
+      - task: test:backend
+
+  test:frontend:
+    desc: Run frontend tests
+    dir: frontend
+    cmds:
+      - npm run test
+
+  test:backend:
+    desc: Run Go tests
+    cmds:
+      - go test ./...
+
+  test:coverage:
+    desc: Run Go tests with coverage
+    cmds:
+      - go test -coverprofile=coverage.out ./...
+      - go tool cover -func=coverage.out
+
+  # =========================
+  # Code Quality
+  # =========================
+
+  lint:
+    desc: Run lint checks
+    cmds:
+      - task: lint:frontend
+      - task: lint:backend
+
+  lint:frontend:
+    desc: Lint frontend
+    dir: frontend
+    cmds:
+      - npm run lint
+
+  lint:backend:
+    desc: Check Go code
+    cmds:
+      - go vet ./...
+
+  format:
+    desc: Format source code
+    cmds:
+      - gofmt -w .
+      - task: format:frontend
+
+  format:frontend:
+    desc: Format frontend
+    dir: frontend
+    cmds:
+      - npm run format
+
+  # =========================
+  # Dependencies
+  # =========================
+
+  install:
+    desc: Install all dependencies
+    cmds:
+      - task: install:frontend
+      - task: install:backend
+
+  install:frontend:
+    desc: Install frontend dependencies
+    dir: frontend
+    cmds:
+      - npm install
+
+  install:backend:
+    desc: Download Go dependencies
+    cmds:
+      - go mod download
+
+  tidy:
+    desc: Clean Go dependencies
+    cmds:
+      - go mod tidy
+
+  # =========================
+  # Maintenance
+  # =========================
+
+  clean:
+    desc: Clean generated files
+    cmds:
+      - go clean
+      - cmd: rm -rf build
+        platforms: [linux, darwin]
+      - cmd: cmd /c if exist build rmdir /s /q build
+        platforms: [windows]
+
+  doctor:
+    desc: Check Wails environment
+    cmds:
+      - wails doctor
+
+  update:
+    desc: Update Wails CLI
+    cmds:
+      - wails update

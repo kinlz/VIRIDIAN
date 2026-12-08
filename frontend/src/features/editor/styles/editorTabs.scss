@@ -1,0 +1,61 @@
+.editor-tabs {
+  display: flex;
+  align-items: center;
+  height: 36px;
+  overflow-x: auto;
+}
+
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0 8px 0 12px;
+  border-right: 1px solid var(--border-color);
+
+  &.active {
+    background: var(--editor-active-tab-background);
+    border-top: 2px solid var(--accent-color);
+  }
+
+  .editor-tab-name {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 100%;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  &.active .editor-tab-name {
+    color: var(--text-primary);
+  }
+
+  .editor-tab-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    opacity: 0;
+
+    &:hover {
+      background: var(--hover-background);
+      color: var(--text-primary);
+    }
+  }
+
+  &:hover .editor-tab-close,
+  &.active .editor-tab-close {
+    opacity: 1;
+  }
+
+  .dirty-indicator {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--text-secondary);
+  }
+}

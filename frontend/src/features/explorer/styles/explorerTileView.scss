@@ -1,0 +1,173 @@
+
+.explorer-tiles {
+  width: 100%;
+  min-width: 0;
+  color: #d5e0da;
+
+  .tile-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 10px;
+    border-bottom: 1px solid #263831;
+  }
+
+  .tile-back {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #a5b7ae;
+    cursor: pointer;
+
+    &:hover {
+      background: #1b302b;
+      color: #fff;
+    }
+  }
+
+  .tile-location {
+    overflow: hidden;
+    color: #e3ece7;
+    font-size: 12px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tile-count {
+    margin-left: auto;
+    color: #80938a;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .tile-grid {
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fill,
+      minmax(105px, 1fr)
+    );
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .tile-card {
+    display: flex;
+    min-width: 0;
+    min-height: 112px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 8px;
+    overflow: hidden;
+    border: 1px solid #263831;
+    border-radius: 9px;
+    background: #111e1a;
+    color: #d5e0da;
+    font: inherit;
+    cursor: pointer;
+    transition:
+      background 120ms ease,
+      border-color 120ms ease;
+
+    &:hover {
+      border-color: #3f6c58;
+      background: #192c24;
+    }
+
+    &.selected {
+      border-color: #4ade80;
+      background: #214035;
+    }
+
+    &:focus-visible {
+      outline: 1px solid #4ade80;
+      outline-offset: 2px;
+    }
+  }
+
+  .tile-preview {
+    position: relative;
+    display: grid;
+    min-height: 42px;
+    place-items: center;
+  }
+
+  .tile-icon {
+    width: 32px;
+    height: 32px;
+    stroke-width: 1.6;
+
+    &.folder {
+      color: #e9bd64;
+      fill: #e9bd64;
+      fill-opacity: 0.15;
+    }
+
+    &.code {
+      color: #58c8ef;
+    }
+
+    &.json {
+      color: #edb86b;
+    }
+
+    &.markdown {
+      color: #76bdf6;
+    }
+
+    &.image {
+      color: #a5d68b;
+    }
+  }
+
+  .tile-badge {
+    position: absolute;
+    right: -11px;
+    bottom: -3px;
+    display: grid;
+    min-width: 17px;
+    height: 17px;
+    place-items: center;
+    padding: 0 3px;
+    border: 1px solid #111e1a;
+    border-radius: 10px;
+    background: #29483a;
+    color: #d6f7e3;
+    font-size: 9px;
+  }
+
+  .tile-name {
+    width: 100%;
+    overflow: hidden;
+    font-size: 12px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .tile-meta {
+    color: #84978d;
+    font-size: 10px;
+  }
+
+  .tile-empty {
+    grid-column: 1 / -1;
+    padding: 28px 8px;
+    color: #84978d;
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 300px) {
+  .explorer-tiles .tile-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 8px;
+  }
+}
