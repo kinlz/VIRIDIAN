@@ -1,0 +1,164 @@
+
+.global-search {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--text-primary);
+  background: var(--panel-background);
+}
+
+.global-search-header {
+  padding: 14px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.global-search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: inherit;
+    background: transparent;
+    font-size: 12px;
+  }
+
+  &:focus-within {
+    border-color: var(--accent-color);
+  }
+}
+
+.global-search-options {
+  display: flex;
+  gap: 4px;
+  padding: 9px 10px;
+
+  button {
+    display: grid;
+    place-items: center;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 4px;
+    color: var(--text-secondary);
+    background: transparent;
+    cursor: pointer;
+
+    &:hover,
+    &.active {
+      color: var(--text-primary);
+      background: var(--hover-background);
+    }
+
+    &.active {
+      color: var(--accent-color);
+    }
+  }
+}
+
+.global-search-summary {
+  padding: 7px 12px;
+  font-size: 11px;
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.global-search-results {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.search-file-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 7px;
+  padding: 7px 10px;
+  border: none;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover-background);
+  }
+}
+
+.search-match-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.search-file-matches {
+  display: flex;
+  flex-direction: column;
+}
+
+.search-match {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 10px 5px 32px;
+  border: none;
+  color: inherit;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: var(--hover-background);
+  }
+}
+
+.search-line-number {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: var(--text-secondary);
+}
+
+.search-line-content {
+  overflow: hidden;
+  font-family: monospace;
+  font-size: 11px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-empty {
+  padding: 20px 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
+.global-search-error {
+  padding: 10px;
+  color: var(--error-color);
+  font-size: 12px;
+}
+
+.search-spinner {
+  margin: 10px;
+  animation: search-spin 1s linear infinite;
+}
+
+@keyframes search-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

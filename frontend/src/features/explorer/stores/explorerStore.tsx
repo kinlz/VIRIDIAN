@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import { explorerService } from "../services/explorer.service";
+import { explorerService } from "../services/explorerService";
 import type { ExplorerState } from "../types/editorType";
 import {
   applyHidden,

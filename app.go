@@ -1,23 +1,28 @@
 package main
 
 import (
+	"context"
+
 	filesystem "VIRIDIAN/backend/features/explorer/infrastructure"
 	services "VIRIDIAN/backend/features/explorer/service"
-	"context"
+	searchModels "VIRIDIAN/backend/features/search/models"
+	searchServices "VIRIDIAN/backend/features/search/service"
 
 	"github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
 type App struct {
-	ctx         context.Context
-	fileService *services.FileService
+	ctx           context.Context
+	fileService   *services.FileService
+	searchService *searchServices.SearchService
 }
 
 func NewApp() *App {
 	localFS := filesystem.NewLocalFileSystem()
 
 	return &App{
-		fileService: services.NewFileService(localFS),
+		fileService:   services.NewFileService(localFS),
+		searchService: &searchServices.SearchService{},
 	}
 }
 
@@ -25,7 +30,6 @@ func (a *App) Startup(ctx context.Context) {
 	a.ctx = ctx
 }
 
-// Open workspace folder dialog.
 func (a *App) OpenFolder() (string, error) {
 	return runtime.OpenDirectoryDialog(
 		a.ctx,
@@ -35,14 +39,10 @@ func (a *App) OpenFolder() (string, error) {
 	)
 }
 
-// Read folder.
-func (a *App) ReadDirectory(
-	path string,
-) (interface{}, error) {
+func (a *App) ReadDirectory(path string) (interface{}, error) {
 	return a.fileService.ReadDirectory(path)
 }
 
-// Open file dialog.
 func (a *App) OpenFileDialog() (string, error) {
 	return runtime.OpenFileDialog(
 		a.ctx,
@@ -52,7 +52,6 @@ func (a *App) OpenFileDialog() (string, error) {
 	)
 }
 
-// Read file.
 func (a *App) ReadFile(path string) (string, error) {
 	content, err := a.fileService.ReadFile(path)
 	if err != nil {
@@ -62,15 +61,11 @@ func (a *App) ReadFile(path string) (string, error) {
 	return string(content), nil
 }
 
-// Save existing file.
 func (a *App) SaveFile(path string, content string) error {
 	return a.fileService.SaveFile(path, []byte(content))
 }
 
-// Save As.
-func (a *App) SaveFileAs(
-	content string,
-) (string, error) {
+func (a *App) SaveFileAs(content string) (string, error) {
 	path, err := runtime.SaveFileDialog(
 		a.ctx,
 		runtime.SaveDialogOptions{
@@ -95,16 +90,17 @@ func (a *App) SaveFileAs(
 	return path, nil
 }
 
-// Create file.
-func (a *App) CreateFile(
-	path string,
-) error {
+func (a *App) CreateFile(path string) error {
 	return a.fileService.CreateFile(path)
 }
 
-// Create folder.
-func (a *App) CreateFolder(
-	path string,
-) error {
+func (a *App) CreateFolder(path string) error {
 	return a.fileService.CreateFolder(path)
+}
+
+func (a *App) SearchWorkspace(
+	root string,
+	options searchModels.SearchOptions,
+) (searchModels.SearchResponse, error) {
+	return a.searchService.SearchWorkspace(root, options)
 }

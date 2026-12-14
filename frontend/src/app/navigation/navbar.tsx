@@ -3,7 +3,7 @@ import "./navbar.scss";
 
 const menuItems = ["File", "Edit", "View", "Navigate", "Run", "Help"];
 
-export default function NavBar() {
+export const NavBar = () => {
   const { workspacePath, openFolder } = useFileActions();
 
   return (
@@ -62,4 +62,4 @@ export default function NavBar() {
       </div>
     </header>
   );
-}
+};
